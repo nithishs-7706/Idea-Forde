@@ -1,0 +1,5 @@
+{
+  "name": "IdeaForge",
+  "description": "A premium platform for students to generate, research, and build project ideas with AI and community collaboration.",
+  "requestFramePermissions": ["camera", "microphone"]
+}

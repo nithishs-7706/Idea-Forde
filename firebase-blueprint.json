@@ -1,0 +1,121 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores detailed information about the user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "userId": { "type": "string", "description": "Custom username" },
+        "email": { "type": "string" },
+        "contactNo": { "type": "string" },
+        "fieldOfInterest": { "type": "string" },
+        "previousProjects": { "type": "string" },
+        "gitProfile": { "type": "string" },
+        "linkedInProfile": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "email", "fieldOfInterest"]
+    },
+    "IdeaPost": {
+      "title": "Idea Post",
+      "description": "A post in the community feed sharing an idea or seeking collaboration.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "domain": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "collaboratorsCount": { "type": "number" }
+      },
+      "required": ["authorUid", "title", "content", "domain"]
+    },
+    "ChatSession": {
+      "title": "Chat Session",
+      "description": "A chat session with the AI assistant.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "title": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isTemporary": { "type": "boolean" },
+        "folderId": { "type": "string", "description": "ID of the project folder this chat belongs to" }
+      },
+      "required": ["uid", "title"]
+    },
+    "ProjectAnalysis": {
+      "title": "Project Analysis",
+      "description": "AI-generated analysis of a project folder.",
+      "type": "object",
+      "properties": {
+        "technicalFeasibility": { "type": "number" },
+        "originality": { "type": "number" },
+        "economicalAffordability": { "type": "number" },
+        "serviceHandling": { "type": "number" },
+        "potentialThreats": { "type": "number" },
+        "summary": { "type": "string" },
+        "threatSuggestions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "analyzedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ProjectFolder": {
+      "title": "Project Folder",
+      "description": "A folder to organize chat sessions into projects.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastAnalysis": { "$ref": "ProjectAnalysis" },
+        "collaborators": { 
+          "type": "array", 
+          "items": { "type": "string" },
+          "description": "List of collaborator emails"
+        }
+      },
+      "required": ["uid", "name"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "A single message within a chat session.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "type": { "type": "string", "enum": ["text", "image", "pdf"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "role", "content"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "User profile documents"
+    },
+    "/posts/{postId}": {
+      "schema": "IdeaPost",
+      "description": "Community idea posts"
+    },
+    "/folders/{folderId}": {
+      "schema": "ProjectFolder",
+      "description": "Project folders for organizing chats"
+    },
+    "/chats/{chatId}": {
+      "schema": "ChatSession",
+      "description": "AI chat sessions"
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": "ChatMessage",
+      "description": "Messages within a chat session"
+    }
+  }
+}
